@@ -1,4 +1,7 @@
-How per-host settings work, why each part is built the way it is, and what each choice costs. Written against commit [`549133bf`](https://github.com/Arsoth/moonlight-qt/commit/549133bf); line links point there. For the file-by-file list see [Code changes](Code-Changes).
+How per-host settings work, why each part is built the way it is, and what each choice costs. For the file-by-file list see [Code changes](Code-Changes).
+
+- **This branch:** commit [`549133bf`](https://github.com/Arsoth/moonlight-qt/commit/549133bf). Line links point there.
+- **Base:** upstream `master` at [`4113dd26`](https://github.com/moonlight-stream/moonlight-qt/commit/4113dd26be0907f2edf1805c7b9fd23766e17161), 47 commits after v6.2.0. Where this page describes existing behaviour as "Moonlight 6.2.0", the [v6.2.0 release](https://github.com/moonlight-stream/moonlight-qt/releases/tag/v6.2.0) and `4113dd26` behave the same.
 
 ## Overview
 
