@@ -90,7 +90,7 @@ Effective value of a setting for a host: the host's stored value if it has one, 
 
 **Why not update the controls in place:** the controls set their values when created, and many have change handlers that write settings. Updating them in place would run those handlers and look like user edits. Recreating reuses exactly the path used when Settings first opens.
 
-**Limits:**
+**Notes:**
 - The page scrolls to the top on a switch; the selector is at the top anyway.
 - After a switch the host selector keeps focus, for keyboard and gamepad.
 
