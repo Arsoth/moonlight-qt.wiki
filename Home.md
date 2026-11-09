@@ -19,3 +19,8 @@ This fork adds per-host streaming settings to [Moonlight](https://github.com/moo
 4. **[Report your results](Reporting)**: one test report per platform, plus an issue for anything that's wrong.
 
 Platforms we want covered: macOS, Windows 10, Windows 11, CachyOS (or other Linux), and Steam Deck.
+
+## For reviewers
+
+- [Design and trade-offs](Design): how it works, why, and the limits of each choice.
+- [Code changes](Code-Changes): every changed file and what it does.

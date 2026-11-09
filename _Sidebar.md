@@ -7,3 +7,8 @@
 - [Gamepad tests](Gamepad-Tests)
 - [Rollback](Rollback)
 - [Reporting](Reporting)
+
+**For reviewers**
+
+- [Design and trade-offs](Design)
+- [Code changes](Code-Changes)
