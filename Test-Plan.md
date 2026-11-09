@@ -86,7 +86,7 @@ Switch **Settings for** to **Host L** and change:
 
 ### T6 The hosts stay separate
 
-1. Switch to **Host W**. **Expected:** the T4 values, still bold.
+1. Switch to **Host W**. **Expected:** the T4 values, still bold. The page swaps in one step: no flicker, no boxes jumping, no outline left on another dropdown.
 2. Switch to **Default (Global)**. **Expected:** the T2 values. Nothing bold, no Reset button.
 3. Go back (←) and run the [check](Install#3-see-what-is-stored). **Expected:** two host IDs:
    - Host W: `width`, `height`, `fps`, `bitrate`, `windowmode`, `yuv444`. Depending on the FPS you chose there may also be `autoadjustbitrate`.
