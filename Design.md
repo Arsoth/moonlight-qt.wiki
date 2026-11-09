@@ -80,7 +80,12 @@ Effective value of a setting for a host: the host's stored value if it has one, 
 
 **Chosen:** a host page edits its own object from `createHostEditor()`. The global QML singleton always holds the global settings. In `SettingsView.qml`, controls for host-overridable settings bind to `prefs`, which is the singleton on the Default page and the editor on host pages ([L23](https://github.com/Arsoth/moonlight-qt/blob/549133bf/app/gui/SettingsView.qml#L23)).
 
-**Why not switch the global object to the selected host (the first version did):** other code reads the global object while Settings is open. Review found that this made gamepad menu navigation follow a host's A/B swap, let a quick Back-and-reopen edit the wrong scope, and relied on a QML signal that may not exist on older Qt 5.
+**Initial implementation:** switched the global object to the selected host while Settings was open. It fell short because other code reads that object at the same time:
+- gamepad navigation in Moonlight's own menus followed the selected host's A/B swap;
+- leaving Settings and quickly reopening it could edit the wrong host or the global settings;
+- switching back to the global settings on leaving relied on a QML signal (`StackView.onRemoved`) that may not exist on older Qt 5 versions.
+
+A separate object removes all three, because the global object never changes scope.
 
 **Cost:** 105 lines in `SettingsView.qml` change only from `StreamingPreferences.x` to `prefs.x`. App-wide settings, enums and `getDefaultBitrate()` still use `StreamingPreferences`.
 
