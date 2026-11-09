@@ -68,7 +68,7 @@ Effective value of a setting for a host: the host's stored value if it has one, 
 
 ## 5. One table for saving and naming settings
 
-**Chosen:** `save()` used to list all 38 settings by hand. It now uses one table of storage key and property name ([`k_Settings`](https://github.com/Arsoth/moonlight-qt/blob/549133bf/app/settings/streamingpreferences.cpp#L69)), read through Qt's property system. Enums are stored as integers as before; `packetSize` has no property and is listed separately.
+**Chosen:** in Moonlight 6.2.0, `save()` lists all 38 settings by hand. It now uses one table of storage key and property name ([`k_Settings`](https://github.com/Arsoth/moonlight-qt/blob/549133bf/app/settings/streamingpreferences.cpp#L69)), read through Qt's property system. Enums are stored as integers as before; `packetSize` has no property and is listed separately.
 
 **Why:** the settings page needs property names to show which settings a host overrides (bold text). Without the table, the key-to-name mapping would be a second hand-kept list.
 
@@ -105,7 +105,7 @@ A separate object removes all three, because the global object never changes sco
 
 **Why not overwrite the global settings while a stream starts:** it would leak into Settings and into anything that saves the global object.
 
-**Side effect, a fix:** ending a stream with "quit app" used to set "quit app after" on the global object in memory, where a later visit to Settings could save it. It now only affects that stream's object.
+**Side effect, a fix:** in Moonlight 6.2.0, ending a stream with "quit app" sets "quit app after" on the global object in memory, where a later visit to Settings could save it. It now only affects that stream's object.
 
 **Limits:**
 - A session reads saved settings, not unsaved ones. Settings saves when you leave it, so this doesn't happen in practice.
@@ -121,7 +121,7 @@ A separate object removes all three, because the global object never changes sco
 
 ## 10. Two behaviour fixes found in review
 
-- **Bitrate slider:** it used to save on every value change, including when it clamps a saved value while loading, and turned auto-adjust off on any click. It now saves only when the user moves it to a different value ([L838](https://github.com/Arsoth/moonlight-qt/blob/549133bf/app/gui/SettingsView.qml#L838)). Otherwise just viewing a host could create a bitrate override.
+- **Bitrate slider:** in Moonlight 6.2.0 it saves on every value change, including when it clamps a saved value while loading, and turns auto-adjust off on any click. It now saves only when the user moves it to a different value ([L838](https://github.com/Arsoth/moonlight-qt/blob/549133bf/app/gui/SettingsView.qml#L838)). Otherwise just viewing a host could create a bitrate override.
 - **Inherited bitrate limit:** a host could override the bitrate above 150 Mbps while inheriting a locked limit, then stream above what its slider showed. Loading now caps the bitrate to 150 Mbps when the effective limit is locked ([L362](https://github.com/Arsoth/moonlight-qt/blob/549133bf/app/settings/streamingpreferences.cpp#L362)). The stored override is kept and applies again when the limit is unlocked. The 150 Mbps figure now appears in both C++ and QML, each with a comment pointing to the other.
 
 ## Compatibility
